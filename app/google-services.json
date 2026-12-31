@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "899808165235",
+    "project_id": "nostalgia-10ee7",
+    "storage_bucket": "nostalgia-10ee7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:899808165235:android:a8fb40f318d103bef21906",
+        "android_client_info": {
+          "package_name": "com.example.nostalgia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzu_0EvmCjCu5y7HLb-G1IA4smLND-Ku0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

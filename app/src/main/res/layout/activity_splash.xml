@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_splash">
+
+    <!-- Centered Branding -->
+    <LinearLayout
+        android:id="@+id/splashContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.48">
+
+        <!-- Original Cropped Logo -->
+        <ImageView
+            android:id="@+id/splashLogo"
+            android:layout_width="170dp"
+            android:layout_height="125dp"
+            android:src="@drawable/nostalgia_logo_cropped"
+            android:scaleType="fitCenter"
+            android:background="@android:color/transparent"
+            android:contentDescription="Nostalgia logo"/>
+
+        <!-- App Name -->
+        <TextView
+            android:id="@+id/tvAppName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
+            android:text="Nostalgia"
+            android:fontFamily="@font/playfair_display"
+            android:textStyle="bold|italic"
+            android:textSize="42sp"
+            android:textColor="#38251F"/>
+
+        <!-- App Description -->
+        <TextView
+            android:id="@+id/tvAppDescription"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="D I G I T A L   M E M O R Y   J O U R N A L"
+            android:fontFamily="@font/lato"
+            android:textSize="9sp"
+            android:textColor="#806D61"/>
+
+    </LinearLayout>
+
+    <!-- Improved Loading Section -->
+    <LinearLayout
+        android:id="@+id/loadingSection"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:layout_marginBottom="65dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ProgressBar
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="115dp"
+            android:layout_height="6dp"
+            android:indeterminate="true"
+            android:background="@drawable/bg_loading_track"
+            android:indeterminateTint="#A94F35"
+            android:indeterminateTintMode="src_in"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Preserving your moments..."
+            android:fontFamily="@font/lato"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.02"
+            android:textColor="#624B40"/>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

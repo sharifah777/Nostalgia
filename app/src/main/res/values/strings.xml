@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nostalgia</string>
+    <string name="app_tagline">Every memory deserves a place.</string>
+    <string name="welcome_message">Welcome to your memory journal.</string>
+</resources>

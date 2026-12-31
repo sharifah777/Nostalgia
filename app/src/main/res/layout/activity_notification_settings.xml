@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F4ECDF">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="26dp">
+
+            <!-- HEADER -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="58dp">
+
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:src="@drawable/ic_back"
+                    android:background="@drawable/bg_dashboard_card"
+                    android:contentDescription="Back"
+                    android:padding="10dp"
+                    android:scaleType="centerInside"
+                    android:tint="@color/dark_brown" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_centerInParent="true"
+                    android:gravity="center"
+                    android:text="Reminders"
+                    android:textSize="26sp"
+                    android:textColor="#2B211D"
+                    android:fontFamily="@font/playfair_display" />
+
+            </RelativeLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="A little reminder to capture today's moments."
+                android:textSize="14sp"
+                android:textColor="#88796E"
+                android:fontFamily="@font/lato"
+                android:gravity="center"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="26dp" />
+
+            <!-- MAIN REMINDER CARD -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_floating_nav"
+                android:padding="20dp">
+
+                <!-- SINGLE NOTIFICATION SWITCH -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Daily memory reminder"
+                            android:textColor="#2B211D"
+                            android:textSize="17sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/playfair_display" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Receive a gentle notification at your chosen time."
+                            android:textColor="#88796E"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/lato"
+                            android:layout_marginTop="5dp" />
+
+                    </LinearLayout>
+
+                    <Switch
+                        android:id="@+id/switchAllNotifications"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:buttonTint="#B76548" />
+
+                </LinearLayout>
+
+                <!-- Kept for compatibility with the existing Java scheduling logic.
+                     The visible master switch above controls the reminder. -->
+                <Switch
+                    android:id="@+id/switchDailyReminder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:visibility="gone" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E4D9C9"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="18dp" />
+
+                <!-- REMINDER TIME -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="REMINDER TIME"
+                    android:textColor="#88796E"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.12"
+                    android:fontFamily="@font/lato" />
+
+                <LinearLayout
+                    android:id="@+id/rowReminderTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackground">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Remind me at"
+                        android:textColor="#2B211D"
+                        android:textSize="15sp"
+                        android:fontFamily="@font/lato" />
+
+                    <TextView
+                        android:id="@+id/txtReminderTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="9:00 PM"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/lato"
+                        android:paddingStart="17dp"
+                        android:paddingEnd="17dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+                        android:background="@drawable/bg_nav_create" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:text="◷"
+                        android:textSize="23sp"
+                        android:textColor="#66584D"
+                        android:contentDescription="Choose reminder time" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E4D9C9"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="17dp" />
+
+                <!-- REPEAT DAYS -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="REPEAT ON"
+                    android:textColor="#88796E"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.12"
+                    android:fontFamily="@font/lato" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Choose the days for your reminder."
+                    android:textColor="#88796E"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/lato"
+                    android:layout_marginTop="5dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="15dp">
+
+                    <CheckBox
+                        android:id="@+id/daySun"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="1"
+                        android:button="@null"
+                        android:gravity="center"
+                        android:text="S"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_day_selected"
+                        android:checked="true"
+                        android:padding="2dp" />
+
+                    <CheckBox
+                        android:id="@+id/dayMon"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="1"
+                        android:button="@null"
+                        android:gravity="center"
+                        android:text="M"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_day_selected"
+                        android:checked="true"
+                        android:padding="2dp" />
+
+                    <CheckBox
+                        android:id="@+id/dayTue"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="1"
+                        android:button="@null"
+                        android:gravity="center"
+                        android:text="T"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_day_selected"
+                        android:checked="true"
+                        android:padding="2dp" />
+
+                    <CheckBox
+                        android:id="@+id/dayWed"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="1"
+                        android:button="@null"
+                        android:gravity="center"
+                        android:text="W"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_day_selected"
+                        android:checked="true"
+                        android:padding="2dp" />
+
+                    <CheckBox
+                        android:id="@+id/dayThu"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="1"
+                        android:button="@null"
+                        android:gravity="center"
+                        android:text="T"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_day_selected"
+                        android:checked="true"
+                        android:padding="2dp" />
+
+                    <CheckBox
+                        android:id="@+id/dayFri"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="1"
+                        android:button="@null"
+                        android:gravity="center"
+                        android:text="F"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_day_selected"
+                        android:checked="true"
+                        android:padding="2dp" />
+
+                    <CheckBox
+                        android:id="@+id/daySat"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="1"
+                        android:button="@null"
+                        android:gravity="center"
+                        android:text="S"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_day_selected"
+                        android:checked="true"
+                        android:padding="2dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Your reminder settings are saved automatically."
+                android:textColor="#A99A8D"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:fontFamily="@font/lato"
+                android:layout_marginTop="20dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/view_bottom_navigation" />
+
+</LinearLayout>

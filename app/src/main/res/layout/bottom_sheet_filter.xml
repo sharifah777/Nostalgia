@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/filterSheetRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_filter_sheet"
+    android:paddingStart="18dp"
+    android:paddingEnd="18dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="18dp">
+
+    <!-- DRAG HANDLE -->
+    <View
+        android:layout_width="38dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_filter_handle" />
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Filter memories"
+            android:textColor="#2B211D"
+            android:textSize="19sp"
+            android:fontFamily="@font/playfair_display"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnResetFilters"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:text="Reset"
+            android:textColor="#B4553A"
+            android:textSize="12sp"
+            android:fontFamily="@font/lato"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+
+    <!-- SCROLLABLE FILTER OPTIONS -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="4dp"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:id="@+id/filterOptionsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="8dp" />
+
+    </ScrollView>
+
+    <!-- APPLY BUTTON -->
+    <TextView
+        android:id="@+id/btnApplyFilters"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_filter_apply"
+        android:gravity="center"
+        android:text="Show matching memories"
+        android:textColor="#FFFDF9"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/lato"
+        android:clickable="true"
+        android:focusable="true" />
+
+</LinearLayout>

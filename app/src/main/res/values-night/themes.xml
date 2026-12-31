@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Base.Theme.Nostalgia"
+        parent="Theme.Material3.Light.NoActionBar">
+
+        <item name="android:statusBarColor">@color/cream</item>
+        <item name="android:navigationBarColor">@color/cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@color/cream</item>
+
+        <item name="colorPrimary">@color/vintage_brown</item>
+        <item name="colorSecondary">@color/muted_tan</item>
+
+    </style>
+
+    <style name="Theme.Nostalgia"
+        parent="Base.Theme.Nostalgia" />
+
+</resources>

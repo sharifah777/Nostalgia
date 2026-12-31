@@ -1,0 +1,542 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/splash_background">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <!-- HEADER -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="230dp"
+                android:background="@drawable/bg_home_gradient">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="22dp"
+                    android:paddingEnd="22dp"
+                    android:paddingTop="14dp">
+
+                    <!-- LOGO AND NOTIFICATION -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView
+                            android:layout_width="43dp"
+                            android:layout_height="43dp"
+                            android:src="@drawable/nostalgia_logo_cropped"
+                            android:scaleType="fitCenter"
+                            android:contentDescription="Nostalgia logo"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="9dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Nostalgia"
+                                android:textSize="20sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFF8ED"
+                                android:fontFamily="@font/playfair_display"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="YOUR LITTLE MEMORY SPACE"
+                                android:textSize="8sp"
+                                android:letterSpacing="0.12"
+                                android:textColor="#EAD6C2"
+                                android:fontFamily="@font/lato"/>
+
+                        </LinearLayout>
+
+                        <!-- NOTIFICATION AT FAR RIGHT -->
+                        <ImageButton
+                            android:id="@+id/btnNotification"
+                            android:layout_width="34dp"
+                            android:layout_height="34dp"
+                            android:background="@drawable/bg_header_icon"
+                            android:contentDescription="Notifications"
+                            android:padding="10dp"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_notification"
+                            android:tint="#FFF8ED" />
+
+                    </LinearLayout>
+
+                    <!-- GREETING -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginTop="32dp">
+
+                        <TextView
+                            android:id="@+id/tvGreeting"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Good Morning,"
+                            android:textSize="14sp"
+                            android:textColor="#F1DCC9"
+                            android:fontFamily="@font/lato"/>
+
+                        <TextView
+                            android:id="@+id/tvWelcome"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Your Name!"
+                            android:textSize="32sp"
+                            android:textStyle="bold"
+                            android:textColor="#FFF9F0"
+                            android:fontFamily="@font/playfair_display"
+                            android:layout_marginTop="2dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Every little moment deserves to be remembered."
+                            android:textSize="12sp"
+                            android:textColor="#EAD6C2"
+                            android:fontFamily="@font/lato"
+                            android:layout_marginTop="5dp"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </FrameLayout>
+
+            <!-- MAIN CONTENT -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:layout_marginTop="24dp">
+
+                <!-- DYNAMIC ON THIS DAY HEADING -->
+                <TextView
+                    android:id="@+id/tvOnThisDayHeading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="✦ A Memory from This Day"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#66584D"
+                    android:fontFamily="@font/playfair_display"
+                    android:layout_marginBottom="12dp"
+                    android:visibility="gone"/>
+
+                <!-- ON THIS DAY CARD -->
+                <FrameLayout
+                    android:id="@+id/cardOnThisDay"
+                    android:layout_width="match_parent"
+                    android:layout_height="185dp"
+                    android:background="@drawable/bg_postcard_paper"
+                    android:clipToOutline="true"
+                    android:elevation="3dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <!-- MEMORY PHOTO -->
+                    <ImageView
+                        android:id="@+id/imgOnThisDay"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop"
+                        android:alpha="0.78"
+                        android:visibility="gone"
+                        android:contentDescription="Memory photograph"/>
+
+                    <!-- PHOTO OVERLAY -->
+                    <View
+                        android:id="@+id/onThisDayOverlay"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="#333D3028"
+                        android:visibility="gone"/>
+
+                    <!-- ACTUAL MEMORY CONTENT -->
+                    <LinearLayout
+                        android:id="@+id/onThisDayMemoryContent"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center_vertical"
+                        android:padding="20dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tvOnThisDayLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="✦ A MEMORY FROM THE PAST"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08"
+                            android:textColor="#FFF8ED"
+                            android:fontFamily="@font/lato"/>
+
+                        <TextView
+                            android:id="@+id/tvOnThisDay"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="21sp"
+                            android:textStyle="bold"
+                            android:textColor="#FFFFFF"
+                            android:fontFamily="@font/playfair_display"
+                            android:layout_marginTop="12dp"
+                            android:maxLines="2"
+                            android:ellipsize="end"/>
+
+                        <TextView
+                            android:id="@+id/tvMemoryDate"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="12sp"
+                            android:textColor="#FFF8ED"
+                            android:fontFamily="@font/lato"
+                            android:layout_marginTop="8dp"/>
+
+                    </LinearLayout>
+
+                    <!-- VINTAGE POSTCARD EMPTY STATE -->
+                    <LinearLayout
+                        android:id="@+id/onThisDayEmptyState"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:padding="13dp"
+                        android:background="@drawable/bg_postcard_paper">
+
+                        <!-- INNER POSTCARD PAPER -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:padding="12dp"
+                            android:background="@drawable/bg_postcard_inner">
+
+                            <!-- POSTCARD HEADER -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="POST CARD"
+                                        android:textSize="10sp"
+                                        android:textStyle="bold"
+                                        android:letterSpacing="0.18"
+                                        android:textColor="#8D6B57"
+                                        android:fontFamily="@font/lato"/>
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="A little note to you ✦"
+                                        android:textSize="9sp"
+                                        android:textColor="#A58B78"
+                                        android:fontFamily="@font/lato"
+                                        android:layout_marginTop="3dp"/>
+
+                                </LinearLayout>
+
+                                <!-- VINTAGE FLORAL STAMP -->
+                                <ImageView
+                                    android:layout_width="53dp"
+                                    android:layout_height="53dp"
+                                    android:src="@drawable/img_vintage_stamp"
+                                    android:scaleType="fitCenter"
+                                    android:contentDescription="Vintage floral postage stamp"/>
+
+                            </LinearLayout>
+
+                            <!-- TOP DIVIDER -->
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="#D9C6B3"
+                                android:layout_marginTop="9dp"/>
+
+                            <!-- POSTCARD MESSAGE -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:paddingStart="5dp"
+                                android:paddingEnd="5dp">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Every day holds a story..."
+                                    android:textSize="19sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#665044"
+                                    android:fontFamily="@font/playfair_display"
+                                    android:gravity="center"/>
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="Perhaps today will become a beautiful memory worth keeping."
+                                    android:textSize="10sp"
+                                    android:textColor="#927967"
+                                    android:fontFamily="@font/lato"
+                                    android:gravity="center"
+                                    android:layout_marginTop="6dp"
+                                    android:maxLines="2"/>
+
+                            </LinearLayout>
+
+                            <!-- CREATE MEMORY PROMPT -->
+                            <!-- No divider above this text -->
+                            <TextView
+                                android:id="@+id/tvCreateMemoryPrompt"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="✦  CREATE A MEMORY TODAY  ✦"
+                                android:textSize="9sp"
+                                android:textStyle="bold"
+                                android:letterSpacing="0.08"
+                                android:textColor="#A45E45"
+                                android:fontFamily="@font/lato"
+                                android:gravity="center"
+                                android:paddingTop="5dp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </FrameLayout>
+
+                <!-- RECENT MEMORIES HEADING -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="30dp"
+                    android:layout_marginBottom="13dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Recent Memories"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="#665044"
+                        android:fontFamily="@font/playfair_display"
+                        android:letterSpacing="0.01"/>
+
+                    <TextView
+                        android:id="@+id/tvViewAll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="See all  ›"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#A45E45"
+                        android:fontFamily="@font/lato"
+                        android:padding="7dp"
+                        android:clickable="true"
+                        android:focusable="true"/>
+
+                </LinearLayout>
+
+                <!-- FIRST MEMORY DATE -->
+                <TextView
+                    android:id="@+id/tvMemoryDate1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Date"
+                    android:textSize="10sp"
+                    android:textColor="#9A7968"
+                    android:letterSpacing="0.08"
+                    android:fontFamily="@font/lato"
+                    android:layout_marginBottom="6dp"/>
+
+                <!-- FIRST MEMORY CARD -->
+                <LinearLayout
+                    android:id="@+id/memoryCard1"
+                    android:layout_width="match_parent"
+                    android:layout_height="105dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="9dp"
+                    android:background="@drawable/bg_memory_glass"
+                    android:elevation="5dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/imgMemory1"
+                        android:layout_width="84dp"
+                        android:layout_height="84dp"
+                        android:src="@drawable/nostalgia_logo"
+                        android:scaleType="centerCrop"
+                        android:background="@drawable/bg_memory_photo"
+                        android:clipToOutline="true"
+                        android:contentDescription="First memory photo"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingStart="13dp">
+
+                        <TextView
+                            android:id="@+id/tvMemory1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Memory title"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#665044"
+                            android:fontFamily="@font/playfair_display"
+                            android:maxLines="2"
+                            android:ellipsize="end"/>
+
+                        <TextView
+                            android:id="@+id/tvMemoryLocation1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Location"
+                            android:textSize="11sp"
+                            android:textColor="@color/text_secondary"
+                            android:fontFamily="@font/lato"
+                            android:layout_marginTop="7dp"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- SECOND MEMORY DATE -->
+                <TextView
+                    android:id="@+id/tvMemoryDate2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Date"
+                    android:textSize="10sp"
+                    android:textColor="#9A7968"
+                    android:letterSpacing="0.08"
+                    android:fontFamily="@font/lato"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="6dp"/>
+
+                <!-- SECOND MEMORY CARD -->
+                <LinearLayout
+                    android:id="@+id/memoryCard2"
+                    android:layout_width="match_parent"
+                    android:layout_height="105dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="9dp"
+                    android:background="@drawable/bg_memory_glass"
+                    android:elevation="5dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/imgMemory2"
+                        android:layout_width="84dp"
+                        android:layout_height="84dp"
+                        android:src="@drawable/nostalgia_logo"
+                        android:scaleType="centerCrop"
+                        android:background="@drawable/bg_memory_photo"
+                        android:clipToOutline="true"
+                        android:contentDescription="Second memory photo"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingStart="13dp">
+
+                        <TextView
+                            android:id="@+id/tvMemory2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Memory title"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#665044"
+                            android:fontFamily="@font/playfair_display"
+                            android:maxLines="2"
+                            android:ellipsize="end"/>
+
+                        <TextView
+                            android:id="@+id/tvMemoryLocation2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Location"
+                            android:textSize="11sp"
+                            android:textColor="@color/text_secondary"
+                            android:fontFamily="@font/lato"
+                            android:layout_marginTop="7dp"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- FOOTER -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Little moments, forever treasured. ✿"
+                    android:textSize="12sp"
+                    android:textColor="@color/soft_brown"
+                    android:fontFamily="@font/playfair_display"
+                    android:gravity="center"
+                    android:layout_marginTop="30dp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+    <include layout="@layout/view_bottom_navigation" />
+
+</LinearLayout>

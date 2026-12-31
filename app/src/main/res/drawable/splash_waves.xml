@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="800dp"
+    android:viewportWidth="360"
+    android:viewportHeight="800">
+
+    <!-- Upper Wave -->
+    <path
+        android:fillColor="#E9DCC5"
+        android:pathData="M0,690
+            C45,670 75,675 115,685
+            C165,700 195,680 235,670
+            C285,655 320,665 360,685
+            L360,800 L0,800 Z"/>
+
+    <!-- Lower Wave -->
+    <path
+        android:fillColor="#E2D0B3"
+        android:pathData="M0,720
+            C45,700 85,710 125,715
+            C175,725 215,700 255,690
+            C300,680 335,695 360,715
+            L360,800 L0,800 Z"/>
+
+</vector>

@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F4ECDF">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="17dp"
+            android:paddingBottom="24dp">
+
+            <!-- HEADER WITH BACK BUTTON -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:src="@drawable/ic_back"
+                    android:background="@drawable/bg_dashboard_card"
+                    android:contentDescription="Back"
+                    android:padding="10dp"
+                    android:scaleType="centerInside"
+                    android:tint="@color/dark_brown" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="NOSTALGIA JOURNAL"
+                        android:textSize="9sp"
+                        android:letterSpacing="0.15"
+                        android:textColor="#88796E"
+                        android:fontFamily="@font/lato"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="My Calendar"
+                        android:textSize="23sp"
+                        android:textStyle="bold"
+                        android:textColor="#2B211D"
+                        android:fontFamily="@font/playfair_display"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- INTRODUCTION -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="A little collection of days that became memories."
+                android:textSize="12sp"
+                android:textColor="#88796E"
+                android:fontFamily="@font/lato"
+                android:layout_marginTop="13dp"
+                android:layout_marginBottom="19dp"/>
+
+            <!-- CALENDAR CARD -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="17dp"
+                android:background="@drawable/bg_calendar_card"
+                android:elevation="3dp">
+
+                <!-- MONTH NAVIGATION -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <ImageButton
+                        android:id="@+id/btnPreviousMonth"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:src="@drawable/ic_back"
+                        android:background="@drawable/bg_calendar_arrow"
+                        android:padding="11dp"
+                        android:tint="#66584D"
+                        android:contentDescription="Previous month"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/tvMonthYear"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="December 2026"
+                            android:textSize="19sp"
+                            android:textStyle="bold"
+                            android:textColor="#2B211D"
+                            android:fontFamily="@font/playfair_display"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="YOUR MOMENTS, YOUR STORY"
+                            android:textSize="8sp"
+                            android:letterSpacing="0.12"
+                            android:textColor="#A28D7B"
+                            android:fontFamily="@font/lato"/>
+
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/btnNextMonth"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:src="@drawable/ic_back"
+                        android:rotation="180"
+                        android:background="@drawable/bg_calendar_arrow"
+                        android:padding="11dp"
+                        android:tint="#66584D"
+                        android:contentDescription="Next month"/>
+
+                </LinearLayout>
+
+                <!-- TODAY BUTTON -->
+                <TextView
+                    android:id="@+id/btnToday"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="BACK TO TODAY"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.07"
+                    android:textColor="#B4553A"
+                    android:fontFamily="@font/lato"
+                    android:padding="9dp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="13dp"
+                    android:background="@drawable/bg_calendar_today"/>
+
+                <!-- WEEKDAYS -->
+                <LinearLayout
+                    android:id="@+id/weekDaysContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="35dp"
+                    android:orientation="horizontal"
+                    android:gravity="center"/>
+
+                <!-- DATES -->
+                <GridLayout
+                    android:id="@+id/calendarGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="7"
+                    android:rowCount="6"
+                    android:useDefaultMargins="false"
+                    android:alignmentMode="alignBounds"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EAE0D4"
+                    android:layout_marginTop="12dp"/>
+
+                <!-- LEGEND -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginTop="13dp">
+
+                    <View
+                        android:layout_width="7dp"
+                        android:layout_height="7dp"
+                        android:background="@drawable/bg_calendar_dot"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="  Memories"
+                        android:textSize="10sp"
+                        android:textColor="#88796E"
+                        android:fontFamily="@font/lato"/>
+
+                    <View
+                        android:layout_width="7dp"
+                        android:layout_height="7dp"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/bg_calendar_today_dot"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="  Today"
+                        android:textSize="10sp"
+                        android:textColor="#88796E"
+                        android:fontFamily="@font/lato"/>
+
+                    <View
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/bg_calendar_selected"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="  Selected"
+                        android:textSize="10sp"
+                        android:textColor="#88796E"
+                        android:fontFamily="@font/lato"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- SELECTED DATE SECTION -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="27dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="YOUR JOURNAL ENTRIES"
+                        android:textSize="9sp"
+                        android:letterSpacing="0.12"
+                        android:textColor="#B4553A"
+                        android:fontFamily="@font/lato"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="A day to remember"
+                        android:textSize="21sp"
+                        android:textStyle="bold"
+                        android:textColor="#2B211D"
+                        android:fontFamily="@font/playfair_display"
+                        android:layout_marginTop="3dp"/>
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvMemoryCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 memories"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:textColor="#B4553A"
+                    android:fontFamily="@font/lato"
+                    android:padding="9dp"
+                    android:background="@drawable/bg_calendar_today"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvSelectedDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Select a date to explore your memories"
+                android:textSize="12sp"
+                android:textColor="#88796E"
+                android:fontFamily="@font/lato"
+                android:layout_marginTop="7dp"
+                android:layout_marginBottom="13dp"/>
+
+            <!-- MEMORY LIST -->
+            <LinearLayout
+                android:id="@+id/memoryListContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+
+            <!-- EMPTY STATE -->
+            <LinearLayout
+                android:id="@+id/emptyState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="27dp"
+                android:background="@drawable/bg_calendar_card"
+                android:layout_marginTop="4dp"
+                android:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="✿"
+                    android:textSize="33sp"
+                    android:textColor="#B4553A"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="A blank page, for now..."
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#66584D"
+                    android:fontFamily="@font/playfair_display"
+                    android:layout_marginTop="9dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="No memories have been saved on this day."
+                    android:textSize="11sp"
+                    android:textColor="#88796E"
+                    android:fontFamily="@font/lato"
+                    android:gravity="center"
+                    android:layout_marginTop="6dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Every beautiful story starts somewhere."
+                    android:textSize="11sp"
+                    android:textColor="#A28D7B"
+                    android:fontFamily="@font/playfair_display"
+                    android:layout_marginTop="5dp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- STANDARD BOTTOM NAVIGATION -->
+    <include layout="@layout/view_bottom_navigation" />
+
+</LinearLayout>

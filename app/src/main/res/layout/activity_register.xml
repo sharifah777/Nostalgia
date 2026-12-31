@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/splash_background"
+    android:fillViewport="true"
+    android:overScrollMode="never">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="26dp"
+        android:paddingEnd="26dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="28dp">
+
+        <!-- ORIGINAL APP LOGO -->
+        <ImageView
+            android:layout_width="105dp"
+            android:layout_height="105dp"
+            android:src="@drawable/nostalgia_logo"
+            android:scaleType="fitCenter"
+            android:contentDescription="Nostalgia app logo"/>
+
+        <!-- APP NAME -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nostalgia"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="@color/dark_brown"
+            android:fontFamily="@font/playfair_display"
+            android:layout_marginTop="5dp"/>
+
+        <!-- TAGLINE -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Every memory deserves a place."
+            android:textSize="13sp"
+            android:textColor="@color/soft_brown"
+            android:fontFamily="@font/lato"
+            android:layout_marginTop="5dp"/>
+
+        <!-- REGISTER HEADING -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="29dp"
+            android:layout_marginBottom="19dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Begin your story"
+                android:textSize="27sp"
+                android:textStyle="bold"
+                android:textColor="@color/dark_brown"
+                android:fontFamily="@font/playfair_display"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Create an account and start preserving your memories."
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary"
+                android:fontFamily="@font/lato"
+                android:layout_marginTop="6dp"/>
+
+        </LinearLayout>
+
+        <!-- REGISTRATION FORM CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/bg_glass_card">
+
+            <!-- NAME LABEL -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Full name"
+                android:textColor="@color/dark_brown"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:fontFamily="@font/lato"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- NAME FIELD -->
+            <EditText
+                android:id="@+id/etName"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:hint="Enter your full name"
+                android:inputType="textPersonName"
+                android:singleLine="true"
+                android:paddingHorizontal="15dp"
+                android:textSize="14sp"
+                android:textColor="@color/dark_brown"
+                android:textColorHint="@color/text_secondary"
+                android:background="@drawable/bg_polaroid"
+                android:fontFamily="@font/lato"/>
+
+            <!-- EMAIL LABEL -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Email address"
+                android:textColor="@color/dark_brown"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:fontFamily="@font/lato"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- EMAIL FIELD -->
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:hint="Enter your email"
+                android:inputType="textEmailAddress"
+                android:singleLine="true"
+                android:paddingHorizontal="15dp"
+                android:textSize="14sp"
+                android:textColor="@color/dark_brown"
+                android:textColorHint="@color/text_secondary"
+                android:background="@drawable/bg_polaroid"
+                android:fontFamily="@font/lato"/>
+
+            <!-- PASSWORD LABEL -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Password"
+                android:textColor="@color/dark_brown"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:fontFamily="@font/lato"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- PASSWORD FIELD -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:endIconMode="password_toggle"
+                app:boxBackgroundMode="none"
+                app:endIconTint="@color/vintage_brown">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:hint="Create a password"
+                    android:inputType="textPassword"
+                    android:singleLine="true"
+                    android:paddingHorizontal="15dp"
+                    android:textSize="14sp"
+                    android:textColor="@color/dark_brown"
+                    android:textColorHint="@color/text_secondary"
+                    android:background="@drawable/bg_polaroid"
+                    android:fontFamily="@font/lato"/>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- CONFIRM PASSWORD LABEL -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Confirm password"
+                android:textColor="@color/dark_brown"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:fontFamily="@font/lato"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- CONFIRM PASSWORD FIELD -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:endIconMode="password_toggle"
+                app:boxBackgroundMode="none"
+                app:endIconTint="@color/vintage_brown">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etConfirmPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:hint="Re-enter your password"
+                    android:inputType="textPassword"
+                    android:singleLine="true"
+                    android:paddingHorizontal="15dp"
+                    android:textSize="14sp"
+                    android:textColor="@color/dark_brown"
+                    android:textColorHint="@color/text_secondary"
+                    android:background="@drawable/bg_polaroid"
+                    android:fontFamily="@font/lato"/>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- REGISTER BUTTON -->
+            <Button
+                android:id="@+id/btnRegister"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:text="Create Account"
+                android:textAllCaps="false"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/paper_white"
+                android:fontFamily="@font/lato"
+                android:background="@drawable/bg_rounded_button"
+                android:backgroundTint="@null"
+                android:layout_marginTop="22dp"/>
+
+        </LinearLayout>
+
+        <!-- LOGIN LINK -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="23dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Already have an account? "
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:fontFamily="@font/lato"/>
+
+            <TextView
+                android:id="@+id/tvLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Log in"
+                android:textColor="@color/success_green"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:fontFamily="@font/lato"
+                android:padding="5dp"/>
+
+        </LinearLayout>
+
+        <!-- FOOTER -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Preserve today. Remember forever."
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:fontFamily="@font/playfair_display"
+            android:layout_marginTop="23dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

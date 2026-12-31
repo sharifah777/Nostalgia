@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Main Background -->
+    <color name="cream">#F4ECDF</color>
+    <color name="paper">#F4ECDF</color>
+    <color name="splash_background">#F4ECDF</color>
+    <color name="splash_frame">#E4D9C9</color>
+
+    <!-- Cards and Surfaces -->
+    <color name="card">#FBF7F0</color>
+    <color name="paper_white">#FBF7F0</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Main Typography -->
+    <color name="ink">#2B211D</color>
+    <color name="dark_brown">#2B211D</color>
+    <color name="soft_brown">#88796E</color>
+    <color name="text_primary">#2B211D</color>
+    <color name="text_secondary">#88796E</color>
+
+    <!-- Accent Colours -->
+    <color name="terracotta">#B4553A</color>
+    <color name="sage">#7E8C69</color>
+    <color name="sage_green">#7E8C69</color>
+    <color name="success_green">#73866A</color>
+    <color name="ochre">#B08A56</color>
+    <color name="plum">#6B3E4F</color>
+
+    <!-- Vintage Compatibility Colours -->
+    <color name="dusty_rose">#D8A7A0</color>
+    <color name="soft_pink">#D8A7A0</color>
+    <color name="vintage_beige">#C9AD8A</color>
+    <color name="vintage_brown">#C9AD8A</color>
+    <color name="muted_tan">#C9AD8A</color>
+    <color name="beige">#E4D9C9</color>
+
+    <!-- Borders -->
+    <color name="border">#E4D9C9</color>
+    <color name="border_vintage">#E4D9C9</color>
+
+    <!-- Glass Effects -->
+    <color name="glass_background">#E6FBF7F0</color>
+    <color name="glass_border">#B3FFFFFF</color>
+
+    <!-- Error -->
+    <color name="error_red">#B66A61</color>
+
+</resources>

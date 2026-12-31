@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/bottomNavigation"
+    android:layout_width="match_parent"
+    android:layout_height="76dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/bg_floating_nav"
+    android:elevation="16dp"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:layout_marginStart="18dp"
+    android:layout_marginEnd="18dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="12dp">
+
+    <!-- HOME -->
+    <ImageButton
+        android:id="@+id/navHome"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_weight="1"
+        android:src="@drawable/ic_home"
+        android:contentDescription="Home"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:scaleType="fitCenter"
+        android:padding="13dp"
+        android:tint="#715D50"/>
+
+    <!-- CALENDAR -->
+    <ImageButton
+        android:id="@+id/navCalendar"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_weight="1"
+        android:src="@drawable/ic_calendar"
+        android:contentDescription="Calendar"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:scaleType="fitCenter"
+        android:padding="13dp"
+        android:tint="#715D50"/>
+
+    <!-- CREATE MEMORY -->
+    <ImageButton
+        android:id="@+id/navCreate"
+        android:layout_width="54dp"
+        android:layout_height="54dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginEnd="5dp"
+        android:src="@drawable/ic_add"
+        android:contentDescription="Create memory"
+        android:background="@drawable/bg_nav_create"
+        android:scaleType="fitCenter"
+        android:padding="15dp"
+        android:elevation="5dp"
+        android:tint="#FFFFFF"/>
+
+    <!-- MEMORY TRAILS -->
+    <ImageButton
+        android:id="@+id/navLocation"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_weight="1"
+        android:src="@drawable/ic_location"
+        android:contentDescription="Memory Trails"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:scaleType="fitCenter"
+        android:padding="13dp"
+        android:tint="#715D50"/>
+
+    <!-- PROFILE -->
+    <ImageButton
+        android:id="@+id/navProfile"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_weight="1"
+        android:src="@drawable/ic_profile"
+        android:contentDescription="Profile"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:scaleType="fitCenter"
+        android:padding="13dp"
+        android:tint="#715D50"/>
+
+</LinearLayout>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Stamp paper -->
+    <path
+        android:fillColor="#E8D2BA"
+        android:pathData="M8,5 L92,5 L95,8 L95,92 L92,95 L8,95 L5,92 L5,8 Z"/>
+
+    <!-- Inner paper -->
+    <path
+        android:fillColor="#F4E8D8"
+        android:pathData="M12,12 L88,12 L88,88 L12,88 Z"/>
+
+    <!-- Inner border -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#B28D72"
+        android:strokeWidth="1"
+        android:pathData="M15,15 L85,15 L85,85 L15,85 Z"/>
+
+    <!-- Flower petals -->
+    <path
+        android:fillColor="#A45E45"
+        android:pathData="
+        M50,27
+        C43,27 42,38 50,44
+        C58,38 57,27 50,27 Z"/>
+
+    <path
+        android:fillColor="#A45E45"
+        android:pathData="
+        M73,50
+        C73,43 62,42 56,50
+        C62,58 73,57 73,50 Z"/>
+
+    <path
+        android:fillColor="#A45E45"
+        android:pathData="
+        M50,73
+        C57,73 58,62 50,56
+        C42,62 43,73 50,73 Z"/>
+
+    <path
+        android:fillColor="#A45E45"
+        android:pathData="
+        M27,50
+        C27,57 38,58 44,50
+        C38,42 27,43 27,50 Z"/>
+
+    <!-- Flower centre -->
+    <path
+        android:fillColor="#C99A68"
+        android:pathData="M54,50 A4,4 0,1 1 46,50 A4,4 0,1 1 54,50"/>
+
+    <!-- Small decorative leaves -->
+    <path
+        android:fillColor="#879078"
+        android:pathData="M36,69 C29,62 31,57 40,61 C43,65 40,68 36,69 Z"/>
+
+    <path
+        android:fillColor="#879078"
+        android:pathData="M64,69 C71,62 69,57 60,61 C57,65 60,68 64,69 Z"/>
+
+</vector>
